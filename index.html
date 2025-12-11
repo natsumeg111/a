@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>九九バトルアリーナ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-grid"></div>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero__badge">MULTIPLICATION LEGENDS</div>
+      <h1>九九バトルアリーナ</h1>
+      <p>
+        好きな段を選んでミッション開始！コンボをつなげてスコアを伸ばし、
+        最強の九九マスターを目指そう。
+      </p>
+    </header>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="panel__eyebrow">セットアップ</p>
+          <h2>練習モードをカスタム</h2>
+        </div>
+        <button class="ghost" id="reset">リセット</button>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <p class="label">好きな段をオンにしよう</p>
+          <div class="tables" id="table-selector"></div>
+          <small>※ 1〜9 から自由に選んでね。未選択なら全段ミックス。</small>
+        </div>
+        <div class="card card--controls">
+          <label for="question-count" class="label">問題数</label>
+          <div class="range-row">
+            <input type="range" id="question-count" min="5" max="30" step="5" value="10" />
+            <span id="question-count-display">10問</span>
+          </div>
+          <label for="time-limit" class="label">タイマー</label>
+          <div class="range-row">
+            <input type="range" id="time-limit" min="0" max="90" step="15" value="0" />
+            <span id="time-limit-display">タイマーなし</span>
+          </div>
+          <button id="start" class="primary">ミッション開始</button>
+          <p class="hint">Enterでも回答、Backspaceで修正。タップでもOK。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="panel__eyebrow">バトル</p>
+          <h2>問題にチャレンジ！</h2>
+        </div>
+        <div class="meta">
+          <span class="chip" id="mode-chip">ウォームアップ</span>
+          <span class="chip chip--accent" id="timer">00:00</span>
+        </div>
+      </div>
+
+      <div class="battle">
+        <div class="battle__question" id="question">
+          <span class="question__factor" id="factor-a">-</span>
+          <span class="question__operator">×</span>
+          <span class="question__factor" id="factor-b">-</span>
+        </div>
+        <div class="answer-area">
+          <div class="streak" id="streak">COMBO x0</div>
+          <div class="answer-input">
+            <label for="answer" class="label">こたえ</label>
+            <div class="answer-box">
+              <input type="number" id="answer" inputmode="numeric" autocomplete="off" />
+              <button id="submit" class="primary">OK!</button>
+            </div>
+            <div class="keypad" id="keypad"></div>
+          </div>
+          <p class="feedback" id="feedback">ミッションを開始してね。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--stats">
+      <div class="stat">
+        <p class="stat__label">スコア</p>
+        <p class="stat__value" id="score">0</p>
+        <p class="stat__sub" id="progress">0 / 0 問</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">コンボ</p>
+        <p class="stat__value" id="best-streak">0</p>
+        <p class="stat__sub">最高コンボ</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">正答率</p>
+        <p class="stat__value" id="accuracy">0%</p>
+        <p class="stat__sub">正解 / 合計</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">残りタイム</p>
+        <p class="stat__value" id="time-left">∞</p>
+        <p class="stat__sub">タイマーありのとき</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <p class="panel__eyebrow">記録</p>
+          <h2>バトルログ</h2>
+        </div>
+        <button class="ghost" id="clear-log">ログを消す</button>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section class="panel tips">
+      <div class="panel__header">
+        <div>
+          <p class="panel__eyebrow">攻略ヒント</p>
+          <h2>九九を覚えるコツ</h2>
+        </div>
+      </div>
+      <ul>
+        <li><strong>リズムで覚える:</strong> 2の段は「ににんがし」みたいに声に出してみよう。</li>
+        <li><strong>図形で想像:</strong> 4×3は「4を3回足す」なので、ブロックを3列に並べた形をイメージ。</li>
+        <li><strong>裏技:</strong> 9の段は、十の位と一の位が足して9になるルールを思い出そう。</li>
+        <li><strong>ミッション設定を変える:</strong> 苦手な段だけ選んで集中的に鍛えよう。</li>
+      </ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
